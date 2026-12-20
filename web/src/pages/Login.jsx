@@ -21,6 +21,8 @@ const GRUPOS = [
 export default function Login() {
   const { login, establecerSesion } = useAuth()
   const navigate = useNavigate()
+  const [porQR, setPorQR] = useState(false)
+  const [visible, setVisible] = useState(false)
   const [grupo, setGrupo] = useState('')
   const [dni, setDni] = useState('')
   const [clave, setClave] = useState('')
@@ -58,31 +60,30 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl">
-        <div className="text-center mb-6">
-          <img src="/logo.svg" alt="" className="h-20 w-20 mx-auto" />
-          <h1 className="mt-2 text-2xl font-bold text-agua-800">Yakuni</h1>
-          <p className="text-sm text-slate-500">Vigilancia del agua · Huancavelica</p>
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div className="grid md:grid-cols-2">
-            {/* ── Acceso por rol, DNI y clave ── */}
-            <form onSubmit={onSubmit} className="p-8 md:p-10">
-              <h2 className="text-xl font-bold text-slate-800">Ingresa con tu rol</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Cada perfil accede a la información que su función necesita.
-              </p>
-
+    <main className="yk-access">
+      <div className="yk-shell">
+        <section className="yk-landscape">
+          <div className="yk-brand"><img src="/logo.svg" alt="" />Yakuni · Pampas</div>
+          <h1>Vigilancia de la <br/>calidad del agua</h1>
+          <p>Pampas, Tayacaja · Huancavelica, Perú</p>
+        </section>
+        <section className="yk-panel">
+          <p className="yk-overline">Portal institucional</p>
+          <h2>Inicia sesión</h2>
+          <div className="yk-modes" role="group" aria-label="Método de acceso">
+            <button type="button" aria-pressed={!porQR} onClick={() => setPorQR(false)}>Credenciales</button>
+            <button type="button" aria-pressed={porQR} onClick={() => setPorQR(true)}>Código QR</button>
+          </div>
+          {porQR ? <div className="yk-qr"><LoginQR onSesion={onSesionQR} /></div> : (
+            <form onSubmit={onSubmit}>
               <div className="mt-6 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <label htmlFor="rol" className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Tipo de rol <span className="text-rojo">*</span>
                   </label>
-                  <select className="input mt-1" value={grupo}
+                  <select id="rol" className="input mt-1" value={grupo}
                     onChange={(e) => elegirGrupo(e.target.value)} required>
-                    <option value="">Seleccione…</option>
+                    <option value="">Selecciona tu rol</option>
                     {GRUPOS.map((g) => (
                       <option key={g.valor} value={g.valor}>{g.etiqueta}</option>
                     ))}
@@ -90,47 +91,41 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <label htmlFor="dni" className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     DNI <span className="text-rojo">*</span>
                   </label>
-                  <input className="input mt-1" value={dni} inputMode="numeric" maxLength={8}
+                  <input id="dni" className="input mt-1" value={dni} inputMode="numeric" maxLength={8}
                     onChange={(e) => setDni(e.target.value.replace(/\D/g, ''))}
-                    placeholder="70100020" required />
+                    placeholder="8 dígitos" autoComplete="username" required />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <label htmlFor="clave" className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Clave <span className="text-rojo">*</span>
                   </label>
-                  <input className="input mt-1" type="password" value={clave}
+                  <div className="yk-password"><input id="clave" className="input mt-1" type={visible ? "text" : "password"} autoComplete="current-password" placeholder="Ingresa tu clave" value={clave}
                     onChange={(e) => setClave(e.target.value)} required />
+                    <button type="button" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? 'Ocultar' : 'Mostrar'}</button>
+                  </div>
                 </div>
               </div>
 
               {error && (
-                <p className="mt-4 text-sm text-rojo bg-rojo/10 rounded-lg px-3 py-2">{error}</p>
+                <p role="alert" className="mt-4 text-sm text-rojo bg-rojo/10 rounded-lg px-3 py-2">{error}</p>
               )}
 
-              <button className="btn-primary w-full justify-center mt-6" disabled={cargando}>
+              <button type="submit" className="btn-primary w-full justify-center mt-6" disabled={cargando}>
                 {cargando ? 'Ingresando…' : 'Ingresar'}
               </button>
 
-              <p className="mt-5 text-center text-xs text-slate-400">
-                Clave de demostración: <span className="font-mono">yaku2026</span>
-              </p>
+              <details className="mt-5 text-center text-xs text-slate-500">
+                <summary className="cursor-pointer">Clave de demostración</summary><span className="font-mono">yaku2026</span>
+              </details>
             </form>
-
-            {/* ── Acceso por código QR ── */}
-            <div className="border-t md:border-t-0 md:border-l border-slate-200 bg-slate-50 p-8 md:p-10 flex items-center justify-center">
-              <LoginQR onSesion={onSesionQR} />
-            </div>
-          </div>
-        </div>
-
-        <p className="text-center text-xs text-slate-400 mt-6">
-          Yakuni · Hackathon Kuska Wiñasun UNH 2026
-        </p>
+          )}
+        </section>
       </div>
-    </div>
+      <footer>Universidad Nacional de Huancavelica · 2026</footer>
+    </main>
   )
 }

@@ -37,8 +37,8 @@ export function StatCard({ label, value, sub, accent = 'agua' }) {
     agua: 'text-agua-700', verde: 'text-verde', amarillo: 'text-amarillo', rojo: 'text-rojo',
   }[accent]
   return (
-    <div className="card">
-      <p className="text-sm text-slate-500">{label}</p>
+    <div className={`card yk-stat ${ring}`}>
+      <p className="text-sm text-slate-600">{label}</p>
       <p className={`mt-1 text-3xl font-bold ${ring}`}>{value}</p>
       {sub && <p className="mt-1 text-xs text-slate-400">{sub}</p>}
     </div>

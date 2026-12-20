@@ -27,3 +27,86 @@
 
 /* Leaflet: asegurar altura del contenedor de mapa */
 .leaflet-container { height: 100%; width: 100%; border-radius: 0.75rem; }
+
+/* Acceso institucional */
+.yk-access, .yk-app { background: #f2f7fa; color: #102d46; }
+.yk-access {
+  min-height: 100vh; min-height: 100dvh; padding: 32px 5vw;
+  display: grid; align-content: center; justify-items: center;
+  background: radial-gradient(ellipse at top left, #daf3f0, transparent 65%), #edf3fa;
+}
+.yk-shell {
+  width: min(1040px,100%); display: grid; grid-template-columns: 48% 52%; background: white;
+  border-radius: 26px; box-shadow: 0 25px 64px -20px #10304a38; overflow: hidden;
+}
+.yk-landscape { background: #064357 url('/andes.svg') center bottom/100% 100% no-repeat; color: white; padding: 44px; }
+.yk-brand { display:flex; gap:10px; align-items:center; font-weight:750; letter-spacing:-.04em; font-size:26px; }
+.yk-brand img { width:42px; height:42px; background:white; border-radius:13px; padding:3px; }
+.yk-landscape h1 { margin:48px 0 12px; font-size:clamp(34px,3.5vw,50px); letter-spacing:-.045em; font-weight:700; line-height:1.1; }
+.yk-landscape p { color:#d3f8f4; font-size:17px; }
+.yk-panel { padding:48px clamp(32px,5vw,72px); min-height:635px; }
+.yk-overline { font-size:11px; font-weight:750; text-transform:uppercase; color:#087875; letter-spacing:.16em; }
+.yk-panel h2 { margin:6px 0 22px; font-weight:730; letter-spacing:-.04em; font-size:34px; line-height:1.2; }
+.yk-modes { background:#edf3f6; padding:4px; border-radius:12px; display:grid; grid-template-columns:1fr 1fr; }
+.yk-modes button { border-radius:9px; padding:10px 3px; font-size:14px; font-weight:600; color:#506377; }
+.yk-modes [aria-pressed=true] { background:white; color:#006b70; box-shadow:0 2px 5px #1233451c; }
+.yk-panel label { font-size:14px; color:#254256; text-transform:none; letter-spacing:0; }
+.yk-panel .input { height:46px; margin-top:6px; font-size:15px; color:#17384d; background:white; }
+.yk-password { position:relative; }
+.yk-password input { padding-right:85px; }
+.yk-password button { position:absolute; right:5px; top:8px; padding:10px; font-size:13px; color:#076a76; font-weight:600; }
+.yk-panel .btn-primary { min-height:49px; font-weight:650; }
+.yk-access footer { margin-top:24px; font-size:12px; color:#506579; text-align:center; }
+.yk-qr { margin-top:24px; }
+.yk-qr .text-slate-400 { color:#506579; }
+/* Componentes compartidos */
+.input { border-radius:10px; border-color:#c7d6df; }
+.input:focus { border-color:#05878c; box-shadow:0 0 0 3px #089ca11c; }
+.btn-primary { background:#006d76; border-radius:10px; }
+.btn-primary:hover { background:#005561; }
+button:focus-visible, a:focus-visible { outline:3px solid #27b2cc; outline-offset:2px; }
+.card { box-shadow:0 3px 12px #0d344306; border-radius:16px; border-color:#dce6ec; min-width:0; }
+.yk-app > header { background:#082f46; color:white; }
+.yk-bar, .yk-links { display:flex; align-items:center; max-width:80rem; margin:auto; padding:0 16px; }
+.yk-bar { min-height:76px; gap:20px; }
+.yk-region { border-left:1px solid #ffffff45; padding-left:20px; color:#cbecf1; font-size:14px; }
+.yk-account { margin-left:auto; text-align:right; font-size:14px; min-width:0; }
+.yk-account small { display:block; color:#c1e6ec; }
+.yk-account > * { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.yk-exit { padding:7px 16px; border-radius:9px; font-size:14px; border:1px solid #ffffff60; }
+.yk-exit:hover { background:#ffffff19; }
+.yk-app > header nav { background:white; border-bottom:1px solid #dce6ec; }
+.yk-links { overflow-x:auto; gap:8px; }
+.yk-links a { display:flex; align-items:center; gap:8px; color:#496075; font-size:14px; font-weight:550; padding:17px 14px; white-space:nowrap; }
+.yk-links a:hover { background:#f4fafb; }
+.yk-links a[aria-current] { color:#006b73; box-shadow:inset 0 -3px #00838a; background:#edfafa; }
+.yk-app main h1 { font-size:clamp(24px,2.4vw,31px); letter-spacing:-.035em; line-height:1.25; color:#11334c; margin-bottom:4px; }
+.yk-stat { position:relative; overflow:hidden; font-variant-numeric:tabular-nums; }
+.yk-stat:before { content:""; position:absolute; inset:20px auto 20px 0; background:currentColor; border-radius:0 5px 5px 0; width:4px; }
+.yk-stat .text-3xl { margin-top:10px; letter-spacing:-.03em; }
+.yk-stat .text-xs { color:#566e82; }
+.yk-app main thead { background:#f2f7fa; color:#496075; }
+.yk-app main th { padding:10px 6px; }
+@media(max-width:960px) {
+  .yk-landscape { padding:32px; background-size:cover; }
+  .yk-region { display:none; }
+  .yk-links a { padding:14px 10px; }
+}
+@media(max-width:760px) {
+  .yk-access { padding:16px; }
+  .yk-shell { grid-template-columns:100%; border-radius:18px; }
+  .yk-landscape { padding:20px 24px; background-size:100% auto; background-position:center 72%; background-image:linear-gradient(90deg,#062e46f5,transparent),url('/andes.svg'); }
+  .yk-landscape h1 { margin:10px 0 0; font-size:19px; letter-spacing:-.02em; }
+  .yk-landscape h1 br { display:none; }
+  .yk-landscape h1 br:after { content:" "; }
+  .yk-landscape p { font-size:13px; margin-top:4px; }
+  .yk-panel { padding:26px 22px; min-height:0; }
+  .yk-panel h2 { font-size:28px; }
+  .yk-bar { gap:12px; min-height:66px; }
+  .yk-brand { font-size:21px; gap:7px; }
+  .yk-brand img { width:34px; height:34px; }
+  .yk-account { font-size:12px; }
+  .yk-exit { font-size:13px; padding:6px 10px; }
+  .yk-stat { padding:14px; }
+  .yk-stat .text-sm { font-size:13px; }
+}

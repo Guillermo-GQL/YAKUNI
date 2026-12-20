@@ -40,57 +40,44 @@ export default function Layout({ children }) {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-agua-800 text-white shadow">
-        <div className="mx-auto max-w-7xl px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <img src="/logo.svg" alt="" className="h-9 w-9" />
-            <div>
-              <p className="font-bold leading-tight">Yakuni</p>
-              <p className="text-[11px] text-agua-200 leading-tight">Vigilancia del agua · Huancavelica</p>
-            </div>
+    <div className="yk-app min-h-screen flex flex-col">
+      <header>
+        <div className="yk-bar">
+          <div className="yk-brand"><img src="/logo.svg" alt="" />Yakuni · Pampas</div>
+          <div className="yk-region">Vigilancia del agua · Huancavelica</div>
+          <div className="yk-account">
+            <strong>{user?.nombres}</strong>
+            <small>{[user?.rol, user?.entidad].filter(Boolean).join(' · ')}</small>
           </div>
-          <nav className="hidden md:flex items-center gap-1">
-            {NAV.filter((n) => puedeVer(n, user?.rol)).map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end}
-                className={({ isActive }) =>
-                  `px-3 py-2 rounded-lg text-sm font-medium transition ${
-                    isActive ? 'bg-agua-900 text-white' : 'text-agua-100 hover:bg-agua-700'
-                  }`}>
-                <span className="mr-1">{n.icon}</span>{etiquetaInicio(n, user?.rol)}
+          <button className="yk-exit" onClick={() => { logout(); navigate('/login') }}>Salir</button>
+        </div>
+        <nav aria-label="Secciones de Yakuni Pampas">
+          <div className="yk-links">
+            {NAV.filter(n => puedeVer(n, user?.rol)).map(n => (
+              <NavLink key={n.to} to={n.to} end={n.end}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                     stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={paths[n.to]} />
+                </svg>
+                {etiquetaInicio(n, user?.rol)}
               </NavLink>
             ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <div className="text-right hidden sm:block">
-              <p className="text-sm font-medium leading-tight">{user?.nombres}</p>
-              <p className="text-[11px] text-agua-200 leading-tight">{user?.rol} · {user?.entidad}</p>
-            </div>
-            <button onClick={() => { logout(); navigate('/login') }}
-              className="btn-ghost text-sm !bg-agua-700 !text-white hover:!bg-agua-900">
-              Salir
-            </button>
           </div>
-        </div>
-        {/* Nav móvil */}
-        <nav className="md:hidden flex items-center gap-1 px-4 pb-2 overflow-x-auto">
-          {NAV.filter((n) => puedeVer(n, user?.rol)).map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}
-              className={({ isActive }) =>
-                `px-3 py-1.5 rounded-lg text-sm whitespace-nowrap ${
-                  isActive ? 'bg-agua-900' : 'bg-agua-700'
-                }`}>
-              {n.icon} {etiquetaInicio(n, user?.rol)}
-            </NavLink>
-          ))}
         </nav>
       </header>
-
       <main className="flex-1 mx-auto max-w-7xl w-full px-4 py-6">{children}</main>
-
-      <footer className="text-center text-xs text-slate-400 py-4">
-        Yakuni · MVP Hackathon Kuska Wiñasun UNH 2026 · D.S. N.° 031-2010-SA
-      </footer>
+      <footer className="text-center text-xs text-slate-500 p-5">Yakuni Pampas · Universidad Nacional de Huancavelica · 2026</footer>
     </div>
   )
+}
+
+const paths = {
+  '/': 'M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z',
+  '/alertas': 'M6 9a6 6 0 0 1 12 0v4l2 4H4l2-4ZM10 20q2 3 4 0',
+  '/jass': 'M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7',
+  '/laboratorio': 'M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  '/reportes': 'M5 3h10l4 4v14H5ZM9 16v-3m3 3V8m3 8v-5',
+  '/usuarios': 'M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 20a6 6 0 0 1 12 0M16 4a4 4 0 0 1 0 8m1 2q5 1 5 6',
+  '/parametros': 'M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M17 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  '/auditoria': 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
 }
