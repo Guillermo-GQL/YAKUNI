@@ -1,3 +1,4 @@
+import { nombrePiloto, provinciaVisible } from '../territorio'
 import { useEffect, useState } from 'react'
 import { useAuth } from '../auth'
 import { api } from '../api'
@@ -74,7 +75,7 @@ function AltaComunidad({ ubigeos, onCreada, onCancelar }) {
       <h2 className="font-semibold text-agua-800">Registrar comunidad</h2>
       <p className="mt-1 text-sm text-slate-500">
         {unico
-          ? `Se registrará en ${unico.provincia} · ${unico.distrito}.`
+          ? `Se registrará en ${provinciaVisible(unico)} · ${nombrePiloto(unico.distrito)}.`
           : 'Elija la provincia y el distrito al que pertenece.'}
       </p>
 
@@ -89,7 +90,7 @@ function AltaComunidad({ ubigeos, onCreada, onCancelar }) {
               <option value="">Seleccione…</option>
               {ubigeos.map((u) => (
                 <option key={u.ubigeo_id} value={u.ubigeo_id}>
-                  {u.provincia} · {u.distrito}
+                  {provinciaVisible(u)} · {nombrePiloto(u.distrito)}
                 </option>
               ))}
             </select>
@@ -175,7 +176,7 @@ function AltaReservorio({ jass, onCreado, onCancelar }) {
       </p>
       <p className="text-xs text-slate-500">
         El código se genera solo, con la estructura{' '}
-        <span className="font-mono text-slate-600">R#-{jass.distrito || 'DISTRITO'}-{jass.comunidad}</span>.
+        <span className="font-mono text-slate-600">R#-{nombrePiloto(jass.distrito) || 'DISTRITO'}-{jass.comunidad}</span>.
       </p>
       <div className="grid grid-cols-2 gap-3">
         <input className="input" type="number" step="0.1" min="0" required

@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { MapContainer, TileLayer, CircleMarker, Tooltip } from 'react-leaflet'
 
 const COLOR = { VERDE: '#15803d', AMARILLO: '#b45309', ROJO: '#b91c1c' }
@@ -30,7 +31,7 @@ export default function MapaRiesgo({ comunidades }) {
             <Tooltip direction="top">
               <div className="text-xs">
                 <p className="font-semibold">{c.comunidad}</p>
-                <p>Reservorio {c.reservorio_codigo}</p>
+                <p>Reservorio {nombrePiloto(c.reservorio_codigo)}</p>
                 <p>Nivel: {c.nivel || 'sin dato'}</p>
                 {c.silencio && <p className="text-amber-600">⏰ Silencio de datos</p>}
               </div>

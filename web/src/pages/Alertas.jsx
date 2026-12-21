@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { NivelBadge, Spinner } from '../components/ui'
@@ -70,7 +71,7 @@ export default function Alertas() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="font-semibold text-slate-800">{a.comunidad}</p>
-                  <p className="text-xs text-slate-400">Reservorio {a.reservorio_codigo} · #{a.alerta_id}</p>
+                  <p className="text-xs text-slate-400">Reservorio {nombrePiloto(a.reservorio_codigo)} · #{a.alerta_id}</p>
                 </div>
                 <NivelBadge nivel={a.nivel} />
               </div>
@@ -136,7 +137,7 @@ function DetalleAlerta({ alerta, onClose, onCerrada }) {
         <div className="flex items-start justify-between">
           <div>
             <h3 className="text-lg font-bold text-slate-800">{detalle.comunidad}</h3>
-            <p className="text-sm text-slate-400">Reservorio {detalle.reservorio_codigo} · alerta #{detalle.alerta_id}</p>
+            <p className="text-sm text-slate-400">Reservorio {nombrePiloto(detalle.reservorio_codigo)} · alerta #{detalle.alerta_id}</p>
           </div>
           <NivelBadge nivel={detalle.nivel} />
         </div>

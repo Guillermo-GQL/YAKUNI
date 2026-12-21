@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 
@@ -47,7 +48,7 @@ export default function Layout({ children }) {
           <div className="yk-region">Vigilancia del agua · Huancavelica</div>
           <div className="yk-account">
             <strong>{user?.nombres}</strong>
-            <small>{[user?.rol, user?.entidad].filter(Boolean).join(' · ')}</small>
+            <small>{[user?.rol, nombrePiloto(user?.entidad)].filter(Boolean).join(' · ')}</small>
           </div>
           <button className="yk-exit" onClick={() => { logout(); navigate('/login') }}>Salir</button>
         </div>

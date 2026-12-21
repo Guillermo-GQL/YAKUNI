@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
@@ -70,7 +71,7 @@ export default function InicioDesa() {
                   <tr key={a.alerta_id} className="border-b last:border-0">
                     <td className="py-2.5">
                       <p className="font-medium text-slate-700">{a.comunidad}</p>
-                      <p className="text-xs text-slate-400">{a.reservorio_codigo}</p>
+                      <p className="text-xs text-slate-400">{nombrePiloto(a.reservorio_codigo)}</p>
                     </td>
                     <td><NivelBadge nivel={a.nivel} /></td>
                     <td className="text-right text-slate-600">{a.cloro_mg_l ?? '—'} mg/L</td>

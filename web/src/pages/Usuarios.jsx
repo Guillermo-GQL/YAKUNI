@@ -1,3 +1,4 @@
+import { nombrePiloto, provinciaVisible } from '../territorio'
 import { useEffect, useState } from 'react'
 import { useAuth } from '../auth'
 import { api } from '../api'
@@ -149,7 +150,7 @@ function Formulario({ esAdmin, actores, comunidades, ubigeos, onCreado, onCancel
                 Provincia
               </span>
               <p className="input mt-1 bg-slate-50 text-slate-600">
-                {distrito?.provincia || ubigeos[0]?.provincia || '—'}
+                {provinciaVisible(distrito || ubigeos[0]) || '—'}
               </p>
             </div>
 
@@ -158,13 +159,13 @@ function Formulario({ esAdmin, actores, comunidades, ubigeos, onCreado, onCancel
                 Distrito <span className="text-rojo">*</span>
               </span>
               {unico ? (
-                <p className="input mt-1 bg-slate-50 text-slate-600">{unico.distrito}</p>
+                <p className="input mt-1 bg-slate-50 text-slate-600">{nombrePiloto(unico.distrito)}</p>
               ) : (
                 <select className="input mt-1" value={f.ubigeo_id}
                   onChange={set('ubigeo_id')} required>
                   <option value="">Seleccione…</option>
                   {ubigeos.map((u) => (
-                    <option key={u.ubigeo_id} value={u.ubigeo_id}>{u.distrito}</option>
+                    <option key={u.ubigeo_id} value={u.ubigeo_id}>{nombrePiloto(u.distrito)}</option>
                   ))}
                 </select>
               )}
@@ -208,7 +209,7 @@ function Formulario({ esAdmin, actores, comunidades, ubigeos, onCreado, onCancel
               {yaExiste
                 ? '—'
                 : (nombreLimpio && distrito
-                  ? `R#-${distrito.distrito}-${nombreLimpio.toUpperCase()}`
+                  ? `R#-${nombrePiloto(distrito.distrito)}-${nombreLimpio.toUpperCase()}`
                   : '—')}
             </p>
             <span className="mt-1 block text-xs text-slate-400">
@@ -225,7 +226,7 @@ function Formulario({ esAdmin, actores, comunidades, ubigeos, onCreado, onCancel
             Entidad
           </span>
           <p className="input mt-1 bg-slate-50 text-slate-600 truncate">
-            {entidad || '—'}
+            {nombrePiloto(entidad) || '—'}
           </p>
           <span className="mt-1 block text-xs text-slate-400">
             Se asigna sola, según el actor y su territorio.
@@ -270,9 +271,9 @@ function Fila({ u, yo, actorDe, onCambio, onClave }) {
       </td>
       <td className="px-4 py-3 text-sm">
         <p className="font-medium">{actorDe[u.rol] || u.rol}</p>
-        {u.entidad && <p className="text-xs text-slate-400">{u.entidad}</p>}
+        {u.entidad && <p className="text-xs text-slate-400">{nombrePiloto(u.entidad)}</p>}
       </td>
-      <td className="px-4 py-3 text-sm text-slate-500">{u.comunidad || u.distrito || '—'}</td>
+      <td className="px-4 py-3 text-sm text-slate-500">{u.comunidad || nombrePiloto(u.distrito) || '—'}</td>
       <td className="px-4 py-3">
         <span className={`badge ${u.activo ? 'bg-verde/10 text-verde' : 'bg-slate-200 text-slate-500'}`}>
           {u.activo ? 'Activa' : 'De baja'}
@@ -380,8 +381,8 @@ export default function Usuarios() {
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Junto con la cuenta nació su junta{' '}
-            <strong>{creado.entidad}</strong> y su primer reservorio{' '}
-            <span className="font-mono">{creado.reservorio_creado}</span>. Complete
+            <strong>{nombrePiloto(creado.entidad)}</strong> y su primer reservorio{' '}
+            <span className="font-mono">{nombrePiloto(creado.reservorio_creado)}</span>. Complete
             el volumen del reservorio desde la pantalla «JASS».
           </p>
           <button className="btn-ghost mt-4" onClick={() => setCreado(null)}>Entendido</button>

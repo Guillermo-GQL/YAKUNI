@@ -1,3 +1,4 @@
+import { nombrePiloto, provinciaVisible } from '../territorio'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { NivelBadge, Semaforo, StatCard, Spinner, ViaRecepcion } from '../components/ui'
@@ -67,14 +68,14 @@ export default function Tablero() {
             onChange={(e) => setUbigeoId(Number(e.target.value))}>
             {distritos.map((d) => (
               <option key={d.ubigeo_id} value={d.ubigeo_id}>
-                {d.distrito} — {d.provincia}
+                {nombrePiloto(d.distrito)} — {provinciaVisible(d)}
                 {d.comunidades ? ` (${d.comunidades})` : ' — sin comunidades'}
               </option>
             ))}
           </select>
         ) : (
           <p className="text-sm font-semibold text-agua-800">
-            {distritos[0]?.distrito} — {distritos[0]?.provincia}
+            {nombrePiloto(distritos[0]?.distrito)} — {provinciaVisible(distritos[0])}
           </p>
         )}
       </div>
@@ -119,7 +120,7 @@ export default function Tablero() {
                         <Semaforo nivel={c.nivel} />
                         <div>
                           <p className="font-medium text-slate-700">{c.comunidad}</p>
-                          <p className="text-xs text-slate-400">{c.reservorio_codigo}</p>
+                          <p className="text-xs text-slate-400">{nombrePiloto(c.reservorio_codigo)}</p>
                         </div>
                       </div>
                     </td>
@@ -155,7 +156,7 @@ export default function Tablero() {
         <div className="card">
           <div className="flex items-center justify-between mb-2">
             <h2 className="font-semibold text-slate-700">
-              Historial · {sel.comunidad} ({sel.reservorio_codigo})
+              Historial · {sel.comunidad} ({nombrePiloto(sel.reservorio_codigo)})
             </h2>
             <button className="btn-ghost text-sm" onClick={() => setSel(null)}>Cerrar</button>
           </div>

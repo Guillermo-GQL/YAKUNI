@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useAuth } from '../auth'
@@ -52,7 +53,7 @@ export default function Reportes() {
           <div>
             <label className="text-sm text-slate-600">Distrito</label>
             <select className="input mt-1" value={ubigeoId} onChange={(e) => setUbigeoId(e.target.value)}>
-              {distritos.map((d) => <option key={d.ubigeo_id} value={d.ubigeo_id}>{d.distrito}</option>)}
+              {distritos.map((d) => <option key={d.ubigeo_id} value={d.ubigeo_id}>{nombrePiloto(d.distrito)}</option>)}
             </select>
           </div>
           <div>
@@ -97,7 +98,7 @@ export default function Reportes() {
               <tbody>
                 {silencio.map((r) => (
                   <tr key={r.reservorio_id} className="border-b last:border-0">
-                    <td className="py-2 font-medium text-slate-700">{r.codigo}</td>
+                    <td className="py-2 font-medium text-slate-700">{nombrePiloto(r.codigo)}</td>
                     <td className="text-right text-amarillo font-semibold">
                       {r.dias_sin_medir > 9000 ? 'sin registro' : r.dias_sin_medir}
                     </td>

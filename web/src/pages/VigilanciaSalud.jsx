@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useAuth } from '../auth'
@@ -95,7 +96,7 @@ export default function VigilanciaSalud() {
                 >
                   <div>
                     <p className="font-medium text-slate-700">{a.comunidad}</p>
-                    <p className="text-xs text-slate-400">{a.reservorio_codigo}</p>
+                    <p className="text-xs text-slate-400">{nombrePiloto(a.reservorio_codigo)}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <NivelBadge nivel={a.nivel} />

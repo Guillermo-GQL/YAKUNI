@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { NivelBadge, Spinner, StatCard } from '../components/ui'
@@ -69,9 +70,9 @@ export default function Priorizacion() {
                   <td className="py-2.5 text-slate-400 font-mono">{i + 1}</td>
                   <td>
                     <p className="font-medium text-slate-700">{c.comunidad}</p>
-                    <p className="text-xs text-slate-400">{c.reservorio_codigo}</p>
+                    <p className="text-xs text-slate-400">{nombrePiloto(c.reservorio_codigo)}</p>
                   </td>
-                  <td className="text-slate-600">{c.distrito}</td>
+                  <td className="text-slate-600">{nombrePiloto(c.distrito)}</td>
                   <td><NivelBadge nivel={c.nivel} /></td>
                   <td className="text-right text-slate-600">{c.poblacion_servida ?? '—'}</td>
                   <td className="text-right">

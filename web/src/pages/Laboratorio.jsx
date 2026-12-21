@@ -1,3 +1,4 @@
+import { nombrePiloto } from '../territorio'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useAuth } from '../auth'
@@ -65,7 +66,7 @@ export default function Laboratorio() {
         <div className="sm:col-span-2">
           <label className="text-sm text-slate-600">Distrito</label>
           <select className="input mt-1" value={ubigeoId || ''} onChange={(e) => setUbigeoId(Number(e.target.value))}>
-            {distritos.map((d) => <option key={d.ubigeo_id} value={d.ubigeo_id}>{d.distrito}</option>)}
+            {distritos.map((d) => <option key={d.ubigeo_id} value={d.ubigeo_id}>{nombrePiloto(d.distrito)}</option>)}
           </select>
         </div>
         <div className="sm:col-span-2">
@@ -74,7 +75,7 @@ export default function Laboratorio() {
             onChange={(e) => { setForm({ ...form, reservorio_id: e.target.value }); verHistorial(e.target.value) }}>
             <option value="">Seleccione…</option>
             {comunidades.filter((c) => c.reservorio_id).map((c) => (
-              <option key={c.reservorio_id} value={c.reservorio_id}>{c.comunidad} — {c.reservorio_codigo}</option>
+              <option key={c.reservorio_id} value={c.reservorio_id}>{c.comunidad} — {nombrePiloto(c.reservorio_codigo)}</option>
             ))}
           </select>
         </div>
